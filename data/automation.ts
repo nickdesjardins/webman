@@ -47,12 +47,18 @@ export interface AutomationContent {
   breadcrumb: string;
   eyebrow: string;
   title: string;
+  /** One line under the h1: the buyer's promise, carrying the "automate your business" phrasing. */
+  subtitle: string;
   lead: string;
   servicesTitle: string;
   servicesIntro: string;
   usesLabel: string;
   proofCta: string;
+  /** Follows the service name in the link to its dedicated page (data/solutions.ts). */
+  pageCta: string;
   services: AutomationService[];
+  /** From one workflow to the whole company: the staged path, for "automate my entire business" searches. */
+  transformation: { title: string; intro: string; steps: AutomationStep[]; cta: string };
   connectTitle: string;
   connectIntro: string;
   connectSteps: AutomationStep[];
@@ -75,13 +81,16 @@ export const automation: AutomationContent = {
   breadcrumb: "AI automation",
   eyebrow: "AI automation · Greater Montreal, Quebec and Canada",
   title: "AI automation for Canadian businesses",
+  subtitle:
+    "Automate your business with custom AI: knowledge bases, AI agents and workflows that plug into the software you already use.",
   lead:
     "I'm Nicolas Desjardins, and Webman (webman.dev) is how I take on AI automation and full-stack work. I build AI agents, document processing and private knowledge-base search that connect to the tools your team already uses, so people stop retyping data, stop digging through manuals, and keep the final say on anything risky.",
   servicesTitle: "What AI automation services does Webman provide in Canada?",
   servicesIntro:
-    "Five kinds of work, each with proof you can check. Measured results come from dated public records; the track record comes from my work at New Roots Herbal Inc.",
+    "Five kinds of AI solutions for businesses, each with proof you can check. Measured results come from dated public records; the track record comes from my work at New Roots Herbal Inc. Four of them have their own page, with use cases, integrations and security details.",
   usesLabel: "Typical uses",
   proofCta: "See the proof",
+  pageCta: "use cases, integrations and security",
   services: [
     {
       id: "documents",
@@ -94,6 +103,8 @@ export const automation: AutomationContent = {
         "Intake forms and applications",
         "Lead and support email triage",
         "Receipts and expense reports",
+        "Accounting and bookkeeping entry",
+        "Administrative paperwork and filing",
       ],
       proof: "Invoice reader: 21 of 21 test invoices fully correct on the 7 October 2026 benchmark.",
       status: "measured",
@@ -110,6 +121,8 @@ export const automation: AutomationContent = {
         "Regulatory and compliance documents",
         "Product dossiers and technical specifications",
         "HR policies and onboarding guides",
+        "Customer service answers from your own documentation",
+        "A private AI assistant for each department",
       ],
       proof:
         "Ask your manuals: 6 of 6 recorded questions answered with verified quotes, and the one question the documents did not cover was declined (14 October 2026).",
@@ -127,6 +140,8 @@ export const automation: AutomationContent = {
         "Compliance checks before anything is published",
         "Order and inventory follow-ups",
         "Drafted replies for a person to approve",
+        "Sales follow-ups and CRM updates",
+        "Customer service triage",
       ],
       proof:
         "Supervised operations agents: 6 scenarios recorded on 15 October 2026, every dispatch behind a recorded human decision, and a swapped probiotic dosage caught by a deterministic check.",
@@ -144,6 +159,8 @@ export const automation: AutomationContent = {
         "Connecting models to internal APIs",
         "Routing between AI providers with automatic fallback",
         "API keys encrypted at rest",
+        "CRM and ERP AI integration",
+        "AI features inside your existing applications",
       ],
       proof:
         "NextBlock CMS (Cortex AI): an MCP server with 56 tools, listed in the official MCP Registry as dev.nextblock/nextblock.",
@@ -168,6 +185,30 @@ export const automation: AutomationContent = {
       href: "#work",
     },
   ],
+  transformation: {
+    title: "How do you automate your entire business with AI?",
+    intro:
+      "End-to-end business automation with AI is done one workflow at a time, on shared foundations. Projects range from a single automated process to a company-wide AI implementation, and each stage is measured on your own cases before the next one starts.",
+    steps: [
+      {
+        title: "AI automation assessment",
+        body: "Find where the hours go: the repetitive tasks, the documents and systems they touch, and the steps that need a person. The result is a short, ranked list of workflows worth automating.",
+      },
+      {
+        title: "First workflow in production",
+        body: "Start with the best ratio of hours saved to risk, often invoice entry or the questions staff ask every day. It is built, tested on your own cases and put into production.",
+      },
+      {
+        title: "Connect your systems and documents",
+        body: "The integrations built for the first workflow (CRM, ERP, accounting software, inboxes, shared folders) and a company knowledge base become shared foundations that later agents reuse.",
+      },
+      {
+        title: "Expand department by department",
+        body: "Accounting, customer service, sales, operations and administration are added one workflow at a time, with the same access rules, approval steps and audit trail.",
+      },
+    ],
+    cta: "Discuss your AI business transformation",
+  },
   connectTitle: "How do custom AI agents and MCP integrations connect to your existing tools?",
   connectIntro:
     "Through the doors your software already has. Most business tools expose an API, a database, an email inbox or a file export, and that is all an agent needs.",
@@ -204,6 +245,21 @@ export const automation: AutomationContent = {
         "Webman (webman.dev) is the name Nicolas Desjardins works under on the web. He is an applied AI developer and senior full-stack developer in the Greater Montreal Area, and the creator of NextBlock CMS and its Cortex AI MCP server. He first used the name for Webman Solutions, his web studio from 2016 to 2018.",
     },
     {
+      question: "Is Webman an AI automation company or a consultant?",
+      answer:
+        "Webman is one person: Nicolas Desjardins, an applied AI developer and AI automation consultant. You deal directly with the specialist who designs and builds the system, with no agency layer in between. He can work alongside your own team or your IT provider.",
+    },
+    {
+      question: "Who can automate an entire company with AI?",
+      answer:
+        "Someone who can map your processes, build the AI, connect it to the software you already run, and measure it before rollout. That is the work Webman does: Nicolas Desjardins builds the document processing, company knowledge base, AI agents and integrations himself, for businesses in Quebec and across Canada. Company-wide automation happens in stages, one workflow at a time, each one measured and approved before the next.",
+    },
+    {
+      question: "How do I start automating business operations with AI?",
+      answer:
+        "With an assessment of where the hours go: which tasks repeat, which documents and systems they touch, and which steps need a person. The first workflow is usually the one that saves the most hours with the least risk, such as invoice entry or answering staff questions from your manuals. It goes into production, is measured on your own cases, and the next workflow reuses the same connections.",
+    },
+    {
       question: "Can AI connect to the software we already use?",
       answer:
         "Usually, yes. If a system has an API, a database, an email inbox or a file export, an agent can read from it and, with your approval, write to it. When a tool has no API, a scheduled export or a shared folder is often enough to start.",
@@ -212,6 +268,11 @@ export const automation: AutomationContent = {
       question: "How do you keep the AI from making things up?",
       answer:
         "By design: answers quote the passage and page they come from, questions the documents do not cover are declined, extracted data must pass a validated schema before it is saved, and risky actions wait for a person. The projects on this site publish their measured results with dates.",
+    },
+    {
+      question: "How can a company implement AI securely?",
+      answer:
+        "Decide where the data goes before anything is built, give the AI only the access it needs through scoped tokens, keep read-only actions apart from actions that change data, and put a person on every risky step. Answers should quote their sources, and every run should be logged so it can be traced. For Quebec companies, where personal information is stored is also a Law 25 question, so it is settled up front.",
     },
     {
       question: "Where does our data go?",
@@ -235,8 +296,8 @@ export const automation: AutomationContent = {
   ],
   cta: {
     title: "Is a process eating hours every week?",
-    body: "Describe it in your own words and I will tell you what it would take. I reply within one business day.",
-    contact: "Get in touch",
+    body: "Describe it in your own words and I will tell you what it would take: where to start, what it connects to, and where your data would go. I reply within one business day.",
+    contact: "Get an AI automation assessment",
     email: "Email me",
   },
   linkLabel: "AI automation services",

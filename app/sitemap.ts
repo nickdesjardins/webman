@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     getContent("en").automation.path,
+    ...getContent("en").solutions.map((solution) => solution.path),
     ...getContent("en")
       .projects.filter((project) => project.status === "live")
       .map((project) => `/projects/${project.slug}`),

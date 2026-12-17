@@ -19,15 +19,17 @@ const STRINGS = {
 const h2Class = "text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl";
 
 /** "/projects/x" gets the edition prefix; "#work" points at that section of the edition's home page. */
-function proofHref(href: string, locale: Locale): string {
+export function proofHref(href: string, locale: Locale): string {
   return href.startsWith("#") ? `${localePath(locale, "/")}${href}` : localePath(locale, href);
 }
 
 function ServiceBlock({ item, locale }: { item: AutomationService; locale: Locale }) {
-  const { automation, services } = getContent(locale);
+  const { automation, services, solutions } = getContent(locale);
   const t = STRINGS[locale];
   const Icon = SERVICE_ICONS[item.icon];
   const titleId = `automation-${item.id}`;
+  /** The dedicated service page for this card, when there is one (data/solutions.ts). */
+  const page = solutions.find((solution) => solution.hubServiceId === item.id);
 
   return (
     <article aria-labelledby={titleId} className="card-glow flex h-full flex-col rounded-2xl p-6 sm:p-8">
@@ -63,14 +65,30 @@ function ServiceBlock({ item, locale }: { item: AutomationService; locale: Local
       <p className={cn(projectLabelClass, "mt-6")}>{t.proof}</p>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.proof}</p>
 
-      <a
-        href={proofHref(item.href, locale)}
-        className="group mt-auto inline-flex items-center gap-1.5 self-start rounded-md pt-6 text-sm font-medium text-primary transition-colors hover:text-primary/80"
-      >
-        {automation.proofCta}
-        <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
-        <span className="sr-only">: {item.title}</span>
-      </a>
+      <div className="mt-auto flex flex-col items-start gap-3 pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+        {page && (
+          <a
+            href={localePath(locale, page.path)}
+            className="group inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-primary transition-colors hover:text-primary/80"
+          >
+            <span>
+              {page.name}: {automation.pageCta}
+            </span>
+            <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+          </a>
+        )}
+        <a
+          href={proofHref(item.href, locale)}
+          className={cn(
+            "group inline-flex items-center gap-1.5 rounded-md text-sm font-medium transition-colors",
+            page ? "text-muted-foreground hover:text-foreground" : "text-primary hover:text-primary/80"
+          )}
+        >
+          {automation.proofCta}
+          <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+          <span className="sr-only">: {item.title}</span>
+        </a>
+      </div>
     </article>
   );
 }
@@ -115,7 +133,10 @@ export function AutomationPage() {
           <h1 className="mt-4 text-4xl leading-[1.05] font-semibold tracking-tight text-balance text-foreground sm:text-6xl">
             {a.title}
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-foreground/90 sm:text-xl">{a.lead}</p>
+          <p className="mt-6 text-lg leading-snug font-medium text-balance text-foreground/90 sm:text-2xl sm:leading-snug">
+            {a.subtitle}
+          </p>
+          <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">{a.lead}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="group">
               <a href={`${home}#contact`}>
@@ -146,6 +167,33 @@ export function AutomationPage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section aria-labelledby="automation-transformation-heading" className="mt-20 sm:mt-24">
+          <div className="max-w-3xl">
+            <h2 id="automation-transformation-heading" className={h2Class}>
+              {a.transformation.title}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">{a.transformation.intro}</p>
+          </div>
+          <ol className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {a.transformation.steps.map((step, index) => (
+              <li key={step.title} className="card-glow rounded-2xl p-6">
+                <span className="font-mono text-xs font-medium text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-2 text-lg leading-snug font-semibold text-foreground">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+          <a
+            href={`${home}#contact`}
+            className="group mt-8 inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-primary transition-colors hover:text-primary/80"
+          >
+            {a.transformation.cta}
+            <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+          </a>
         </section>
 
         <section aria-labelledby="automation-connect-heading" className="mt-20 sm:mt-24">

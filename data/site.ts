@@ -184,7 +184,7 @@ export const site: SiteContent = {
     ariaLabel: "Shortcuts for recruiters and business owners",
     eyebrow: "In plain words",
     lead:
-      "One page explains what I can build for your company, how it connects to the tools your team already uses, and where your data goes.",
+      "AI automation for businesses, from one workflow to the whole company: one page explains what I can build for you, how it connects to the tools your team already uses, and where your data goes.",
     business: "Work piling up? See what I can do for your company",
     hiring: "Hiring? See my experience",
   },

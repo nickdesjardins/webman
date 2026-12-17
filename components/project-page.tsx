@@ -21,6 +21,7 @@ const STRINGS = {
       "Describe the problem in your own words. I reply within one business day, and I am open to full-time roles, contracts and agency placements.",
     ctaContact: "Get in touch",
     ctaEmail: "Email me",
+    service: "Related service",
     next: "Next project",
     back: "All projects",
   },
@@ -34,6 +35,7 @@ const STRINGS = {
       "Décrivez le problème dans vos mots. Je réponds en moins d'un jour ouvrable, et je suis ouvert aux postes permanents, aux contrats et aux placements par agence.",
     ctaContact: "Me joindre",
     ctaEmail: "M'écrire",
+    service: "Service lié",
     next: "Projet suivant",
     back: "Tous les projets",
   },
@@ -46,11 +48,13 @@ const STRINGS = {
 export function ProjectPage({ slug }: { slug: string }) {
   const locale = useLocale();
   const t = STRINGS[locale];
-  const { projects, site } = getContent(locale);
+  const { projects, site, solutions } = getContent(locale);
   const live = projects.filter((p) => p.status === "live");
   const index = live.findIndex((p) => p.slug === slug);
   const project = live[index];
   if (!project) return null;
+  /** The service page this project proves, if any (data/solutions.ts). */
+  const service = solutions.find((solution) => solution.projects.includes(project.slug));
   const next = live[(index + 1) % live.length];
   const home = localePath(locale, "/");
 
@@ -137,6 +141,18 @@ export function ProjectPage({ slug }: { slug: string }) {
           <div>
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">{t.ctaTitle}</h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">{t.ctaBody}</p>
+            {service && (
+              <a
+                href={localePath(locale, service.path)}
+                className="group mt-4 inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-primary transition-colors hover:text-primary/80"
+              >
+                {t.service}: {service.name}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                />
+              </a>
+            )}
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="group">

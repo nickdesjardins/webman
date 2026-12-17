@@ -15,6 +15,7 @@ import type { Project } from "@/data/projects";
 import { getContent } from "@/lib/content";
 import { defaultLocale, hreflang, localePath, type Locale } from "@/lib/i18n";
 import { CONTENT_UPDATED } from "@/lib/seo";
+import { getSolutions, type Solution } from "@/lib/solutions";
 
 type JsonLdNode = Record<string, unknown>;
 
@@ -79,6 +80,14 @@ const BUSINESS_KNOWS_ABOUT = [
   "LLM Integration",
   "RAG Pipelines",
   "Document Processing",
+  "AI Business Automation",
+  "AI Implementation for Businesses",
+  "AI Agent Development",
+  "AI Knowledge Management",
+  "AI Document Processing",
+  "Invoice Automation",
+  "CRM and ERP AI Integration",
+  "Enterprise AI Integration",
   "Next.js",
   "TypeScript",
   "Supabase",
@@ -89,8 +98,12 @@ const BUSINESS_KNOWS_ABOUT = [
 /** Topics drawn from the arsenal and the project themes (technical nouns, not translated). */
 const KNOWS_ABOUT = [
   "AI Automation",
+  "Business Process Automation",
   "Custom AI Agents",
+  "AI Agent Development",
   "LLM Integration",
+  "Enterprise AI Integration",
+  "AI Knowledge Management",
   "Retrieval-Augmented Generation",
   "pgvector",
   "LangGraph",
@@ -108,6 +121,21 @@ const KNOWS_ABOUT = [
   "Row-Level Security",
   "Content Management Systems",
 ];
+
+/**
+ * The Person as an author or publisher on pages that do not carry the full
+ * Person node. The @id ties it to the home page's node; name and url are
+ * restated because Google reads an Article's author from the page itself.
+ */
+function personRef(locale: Locale): JsonLdNode {
+  const { site } = getContent(locale);
+  return { "@type": "Person", "@id": PERSON_ID, name: site.name, url: site.url };
+}
+
+/** Stable across editions: derived from the default-locale path, like the other anchors. */
+function solutionServiceId(page: Solution): string {
+  return `${ORIGIN}${page.path}#service`;
+}
 
 const AGPL_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
 const MIT_URL = "https://opensource.org/licenses/MIT";
@@ -188,17 +216,33 @@ function businessNode(locale: Locale): JsonLdNode {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: automation.catalogName,
-      itemListElement: automation.offers.map((offer) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: offer.name,
-          serviceType: offer.name,
-          description: offer.description,
-          provider: { "@id": BUSINESS_ID },
-          areaServed,
-        },
-      })),
+      itemListElement: [
+        ...automation.offers.map((offer) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: offer.name,
+            serviceType: offer.name,
+            description: offer.description,
+            provider: { "@id": BUSINESS_ID },
+            areaServed,
+          },
+        })),
+        /* Each dedicated service page, under the same @id its own page declares. */
+        ...getSolutions(locale).map((page) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": solutionServiceId(page),
+            name: page.name,
+            serviceType: page.serviceType,
+            description: page.description,
+            url: `${ORIGIN}${localePath(locale, page.path)}`,
+            provider: { "@id": BUSINESS_ID },
+            areaServed,
+          },
+        })),
+      ],
     },
   };
 }
@@ -393,8 +437,8 @@ export function buildProjectJsonLd(locale: Locale, project: Project): JsonLdGrap
     description: project.plain,
     inLanguage: hreflang[locale],
     dateModified: CONTENT_UPDATED,
-    author: { "@id": PERSON_ID },
-    publisher: { "@id": PERSON_ID },
+    author: personRef(locale),
+    publisher: personRef(locale),
     isPartOf: { "@id": WEBSITE_ID },
     image: `${ORIGIN}${PORTRAIT_PATH}`,
     about: githubLink ? { "@id": `${githubLink}#code` } : undefined,
@@ -443,8 +487,8 @@ export function buildAuditJsonLd(locale: Locale): JsonLdGraph {
     description: audit.summary,
     inLanguage: hreflang[locale],
     dateModified: CONTENT_UPDATED,
-    author: { "@id": PERSON_ID },
-    publisher: { "@id": PERSON_ID },
+    author: personRef(locale),
+    publisher: personRef(locale),
     isPartOf: { "@id": WEBSITE_ID },
     image: `${ORIGIN}${PORTRAIT_PATH}`,
     about: { "@id": `${audit.links.repo.href}#code` },
@@ -485,7 +529,7 @@ export function buildAutomationJsonLd(locale: Locale): JsonLdGraph {
     dateModified: CONTENT_UPDATED,
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": BUSINESS_ID },
-    author: { "@id": PERSON_ID },
+    author: personRef(locale),
     mainEntity: automation.faq.map((item) => ({
       "@type": "Question",
       name: item.question,
@@ -502,4 +546,69 @@ export function buildAutomationJsonLd(locale: Locale): JsonLdGraph {
   };
 
   return { "@context": "https://schema.org", "@graph": [page, breadcrumb, businessNode(locale)] };
+}
+
+/**
+ * Graph for one dedicated service page (/ai-automation/<slug>): the page as an
+ * FAQPage (its questions are the visible FAQ), a three-level breadcrumb, and
+ * the Service it describes, provided by the Webman business. The Service @id
+ * is the one the business's offer catalog uses, so the two graphs describe the
+ * same entity; the projects that prove it are linked as subjectOf.
+ */
+export function buildSolutionJsonLd(locale: Locale, page: Solution): JsonLdGraph {
+  const { site, automation, solutions } = getContent(locale);
+  const pageUrl = `${ORIGIN}${localePath(locale, page.path)}`;
+  const homeUrl = `${ORIGIN}${localePath(locale, "/")}`;
+  const hubUrl = `${ORIGIN}${localePath(locale, automation.path)}`;
+  const serviceId = solutionServiceId(page);
+
+  const service: JsonLdNode = {
+    "@type": "Service",
+    "@id": serviceId,
+    name: page.name,
+    alternateName: page.title,
+    serviceType: page.serviceType,
+    description: page.description,
+    url: pageUrl,
+    provider: { "@type": "ProfessionalService", "@id": BUSINESS_ID, name: site.brand, url: hubUrl },
+    areaServed: AREA_SERVED[locale],
+    isRelatedTo: page.related
+      .map((slug) => solutions.find((item) => item.slug === slug))
+      .filter((item) => item !== undefined)
+      .map((item) => ({ "@id": `${ORIGIN}${item.path}#service` })),
+    subjectOf: page.projects.map((slug) => ({
+      "@id": `${ORIGIN}${localePath(locale, `/projects/${slug}`)}#article`,
+    })),
+  };
+
+  const faqPage: JsonLdNode = {
+    "@type": "FAQPage",
+    "@id": `${pageUrl}#faq`,
+    url: pageUrl,
+    name: page.metaTitle,
+    description: page.description,
+    inLanguage: hreflang[locale],
+    dateModified: CONTENT_UPDATED,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": serviceId },
+    author: personRef(locale),
+    breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+    mainEntity: page.faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
+  const breadcrumb: JsonLdNode = {
+    "@type": "BreadcrumbList",
+    "@id": `${pageUrl}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: site.name, item: homeUrl },
+      { "@type": "ListItem", position: 2, name: automation.breadcrumb, item: hubUrl },
+      { "@type": "ListItem", position: 3, name: page.name, item: pageUrl },
+    ],
+  };
+
+  return { "@context": "https://schema.org", "@graph": [faqPage, breadcrumb, service] };
 }

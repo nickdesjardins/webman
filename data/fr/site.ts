@@ -91,7 +91,7 @@ export const site: SiteContent = {
     ariaLabel: "Raccourcis pour les recruteurs et les dirigeants d'entreprise",
     eyebrow: "En langage clair",
     lead:
-      "Une seule page explique ce que je peux construire pour votre entreprise, comment le tout se branche sur les outils que votre équipe utilise déjà, et où vont vos données.",
+      "Automatisation IA pour les entreprises, d'un seul processus à toute l'organisation : une seule page explique ce que je peux construire pour vous, comment le tout se branche sur les outils que votre équipe utilise déjà, et où vont vos données.",
     business: "Le travail s'accumule? Voir ce que je peux faire pour votre entreprise",
     hiring: "Vous recrutez? Voir mon parcours",
   },

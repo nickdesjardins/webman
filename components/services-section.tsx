@@ -94,6 +94,7 @@ export function ServicesSection() {
   const {
     services: { intro, items },
     automation,
+    solutions,
   } = getContent(locale);
 
   return (
@@ -116,6 +117,25 @@ export function ServicesSection() {
           <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
         </a>
       </p>
+      {/* One link per dedicated service page: crawlable paths from the home page to each of them. */}
+      <nav aria-label={intro.explore} className="mt-5">
+        <ul className="flex flex-wrap gap-2.5">
+          {solutions.map((solution) => {
+            const Icon = SERVICE_ICONS[solution.icon];
+            return (
+              <li key={solution.slug}>
+                <a
+                  href={localePath(locale, solution.path)}
+                  className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/40 px-3.5 py-2 text-sm text-foreground/85 transition-colors hover:border-primary/40 hover:text-foreground"
+                >
+                  <Icon aria-hidden="true" className="size-4 shrink-0 text-primary" />
+                  {solution.name}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </Section>
   );
 }

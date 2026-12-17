@@ -11,6 +11,7 @@ const STRINGS = {
   en: {
     footerNav: "Footer",
     navigate: "Navigate",
+    services: "AI services",
     connect: "Connect",
     resume: "Resume",
     newTab: "opens in a new tab",
@@ -20,6 +21,7 @@ const STRINGS = {
   fr: {
     footerNav: "Pied de page",
     navigate: "Naviguer",
+    services: "Services IA",
     connect: "Joindre",
     resume: "CV",
     newTab: "s'ouvre dans un nouvel onglet",
@@ -40,7 +42,7 @@ const headingClass =
  */
 export function SiteFooter() {
   const locale = useLocale();
-  const { site, automation, audit } = getContent(locale);
+  const { site, automation, audit, solutions } = getContent(locale);
   const t = STRINGS[locale];
   const socialLinks = getSocialLinks(locale);
   const year = new Date().getFullYear();
@@ -49,7 +51,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border/60">
       <div className="container-site py-12 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+        <div className="grid gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
           {/* Identity */}
           <div className="space-y-3">
             <p className="text-base font-semibold text-foreground">{site.name}</p>
@@ -73,15 +75,29 @@ export function SiteFooter() {
                 </li>
               ))}
               <li>
-                <a href={localePath(locale, automation.path)} className={linkClass}>
-                  {automation.linkLabel}
-                </a>
-              </li>
-              <li>
                 <a href={localePath(locale, audit.path)} className={linkClass}>
                   {audit.linkLabel}
                 </a>
               </li>
+            </ul>
+          </nav>
+
+          {/* The services hub and its dedicated pages, linked from every page of the site */}
+          <nav aria-label={t.services}>
+            <p className={headingClass}>{t.services}</p>
+            <ul className="space-y-2">
+              <li>
+                <a href={localePath(locale, automation.path)} className={linkClass}>
+                  {automation.linkLabel}
+                </a>
+              </li>
+              {solutions.map((solution) => (
+                <li key={solution.slug}>
+                  <a href={localePath(locale, solution.path)} className={linkClass}>
+                    {solution.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
 

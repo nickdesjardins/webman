@@ -2,7 +2,11 @@
 
 > Webman is the working name of Nicolas (Nick) Desjardins, an applied AI developer and senior full-stack developer in the Greater Montreal Area, Quebec, Canada, working in English and French. webman.dev is his official site. He builds AI automation for businesses in Quebec and across Canada: document processing that ends manual data entry, private knowledge-base search that quotes its sources, custom AI agents that wait for a person before risky steps, and Model Context Protocol (MCP) servers that connect AI assistants to existing company systems. He created the open-source NextBlock CMS and its Cortex AI MCP server, and has run production web systems for New Roots Herbal Inc. for 8+ years. He takes contracts and is open to full-time roles and agency placements, on site or hybrid in Montreal, or fully remote across Canada, the US and the rest of the world.
 
-- [AI automation services](https://webman.dev/ai-automation): services, how integrations connect to existing tools, service area, FAQ (French: https://webman.dev/fr/ai-automation)
+- [AI automation services](https://webman.dev/ai-automation): services, how a whole company is automated in stages, how integrations connect to existing tools, service area, FAQ (French: https://webman.dev/fr/ai-automation)
+- [AI company knowledge base](https://webman.dev/ai-automation/company-knowledge-base): private AI assistant that answers from company documents with cited sources (RAG) (French: https://webman.dev/fr/ai-automation/company-knowledge-base)
+- [Custom AI agents](https://webman.dev/ai-automation/ai-agents): AI agents and AI workflow automation with human approval (French: https://webman.dev/fr/ai-automation/ai-agents)
+- [AI document processing](https://webman.dev/ai-automation/document-processing): invoice, form and email automation into accounting software, ERP or CRM (French: https://webman.dev/fr/ai-automation/document-processing)
+- [AI integration (CRM, ERP, MCP)](https://webman.dev/ai-automation/ai-integration): connecting AI to CRM, ERP, databases and internal tools; MCP servers; custom AI development (French: https://webman.dev/fr/ai-automation/ai-integration)
 - [webman.dev](https://webman.dev/): portfolio, English edition
 - [webman.dev/fr](https://webman.dev/fr): portfolio, French edition
 - [Invoice data extraction with AI](https://webman.dev/projects/invoice-data-extraction): case study (French: https://webman.dev/fr/projects/invoice-data-extraction)
@@ -15,6 +19,8 @@
 
 ## AI automation services in Canada
 
+Projects range from one automated workflow to a company-wide AI implementation, done in stages: an AI automation assessment of where the hours go, a first workflow in production measured on the company's own cases, then shared connections to the CRM, ERP, accounting software, inboxes and a company knowledge base that later workflows reuse, department by department. Every system is custom-built around the software the business already runs, with scoped access, human approval on risky steps, and data kept where the company decides (including on its own server; for Quebec companies, where personal information is stored is settled up front under Law 25). Webman is one person: clients deal directly with Nicolas Desjardins, who designs and builds the system.
+
 Each service is tied to public, dated proof. "Measured" figures come from saved benchmark records and recorded runs; "track record" is employment work attributed to New Roots Herbal Inc.
 
 - Document processing and data entry automation: invoices, purchase orders, forms and incoming emails become validated records in an accounting system, ERP or database, with no retyping. Measured: 21 of 21 test invoices fully correct on the 7 October 2026 benchmark.
@@ -24,7 +30,7 @@ Each service is tied to public, dated proof. "Measured" figures come from saved 
 - Full-stack Next.js, Supabase and e-commerce development: Next.js, React and TypeScript applications, Supabase and PostgreSQL back ends, headless CMS, custom API integrations, Laravel and PHP platforms, and enterprise e-commerce migrations. Track record: 30+ websites migrated with zero downtime and hosting costs cut by over 40% at New Roots Herbal Inc.
 - AI quality gate (LLMOps): a gateway in front of every AI call that answers repeated questions from a semantic cache, sends easy questions to cheap models and hard ones to strong models, records what each answer cost, and fails a check in CI when the answers fall below a fixed quality bar. Measured on 23 October 2026: 0 of 78 look-alike questions served a wrong cached answer, 79.8% of list-price model spend avoided on a 250-question replay.
 
-French search terms he serves: automatisation IA Montréal et Québec, consultant en intelligence artificielle et en automatisation des processus d'affaires, développeur full-stack senior.
+French search terms he serves: automatisation IA Montréal et Québec, consultant en intelligence artificielle et en automatisation des processus d'affaires, base de connaissances IA d'entreprise, agents IA sur mesure, traitement de documents et de factures par IA, intégration de l'IA au CRM (GRC) et à l'ERP (PGI), développeur full-stack senior.
 
 ## Service area
 

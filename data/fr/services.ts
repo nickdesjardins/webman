@@ -13,6 +13,7 @@ export const servicesIntro: ServicesIntro = {
   proofLabel: "Preuve",
   cta: "Voir comment ça marche",
   more: "Les services d'automatisation IA en détail, avec les questions fréquentes",
+  explore: "Pages des services d'automatisation IA",
   status: { measured: "Mesuré", target: "Planifié", record: "Bilan" },
 };
 

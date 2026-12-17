@@ -12,6 +12,7 @@ import * as enNextblock from "@/data/nextblock";
 import * as enProjects from "@/data/projects";
 import * as enServices from "@/data/services";
 import * as enSite from "@/data/site";
+import * as enSolutions from "@/data/solutions";
 import * as enWork from "@/data/work";
 import * as frAbout from "@/data/fr/about";
 import * as frAudit from "@/data/fr/audit";
@@ -22,6 +23,7 @@ import * as frNextblock from "@/data/fr/nextblock";
 import * as frProjects from "@/data/fr/projects";
 import * as frServices from "@/data/fr/services";
 import * as frSite from "@/data/fr/site";
+import * as frSolutions from "@/data/fr/solutions";
 import * as frWork from "@/data/fr/work";
 
 export interface Content {
@@ -30,6 +32,8 @@ export interface Content {
   projects: enProjects.Project[];
   services: { intro: enServices.ServicesIntro; items: enServices.ServiceItem[] };
   automation: enAutomation.AutomationContent;
+  /** Links to the dedicated service pages under /ai-automation/<slug> (their full copy is server-only). */
+  solutions: enSolutions.SolutionLink[];
   nextblock: enNextblock.NextblockContent;
   /** The applied-ai-audit toolkit page and its home teaser (a developer tool, not a project). */
   audit: enAudit.AuditContent;
@@ -67,6 +71,7 @@ function bundle(
     projects: typeof enProjects;
     services: typeof enServices;
     automation: typeof enAutomation;
+    solutions: typeof enSolutions;
     nextblock: typeof enNextblock;
     audit: typeof enAudit;
     work: typeof enWork;
@@ -81,6 +86,7 @@ function bundle(
     projects: m.projects.projects,
     services: { intro: m.services.servicesIntro, items: m.services.services },
     automation: m.automation.automation,
+    solutions: m.solutions.solutions,
     nextblock: m.nextblock.nextblock,
     audit: m.audit.audit,
     work: {
@@ -114,6 +120,7 @@ const content: Record<Locale, Content> = {
     projects: enProjects,
     services: enServices,
     automation: enAutomation,
+    solutions: enSolutions,
     nextblock: enNextblock,
     audit: enAudit,
     work: enWork,
@@ -126,6 +133,7 @@ const content: Record<Locale, Content> = {
     projects: frProjects,
     services: frServices,
     automation: frAutomation,
+    solutions: frSolutions,
     nextblock: frNextblock,
     audit: frAudit,
     work: frWork,

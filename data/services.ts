@@ -33,6 +33,8 @@ export interface ServicesIntro {
   cta: string;
   /** Link under the cards to the dedicated /ai-automation page. */
   more: string;
+  /** Accessible name of the row of links to the service pages (data/solutions.ts). */
+  explore: string;
   status: Record<ServiceStatus, string>;
 }
 
@@ -45,6 +47,7 @@ export const servicesIntro: ServicesIntro = {
   proofLabel: "Proof",
   cta: "See how it works",
   more: "AI automation services in detail, with answers to common questions",
+  explore: "AI automation service pages",
   status: { measured: "Measured", target: "Planned", record: "Track record" },
 };
 
