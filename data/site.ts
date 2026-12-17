@@ -159,7 +159,7 @@ export const site: SiteContent = {
       "I build AI that reads your documents, answers from your own files, and shows you the source.",
     promiseAccent: "shows you the source",
     support:
-      "8+ years running production web systems for New Roots Herbal Inc. Four AI services shipped, with public code you can read.",
+      "I build and own systems from the ground up: 8+ years running production web systems for New Roots Herbal Inc., the open-source NextBlock CMS, and four AI services with public code you can read. NextBlock CRM is coming soon.",
     primaryCta: { label: "See what I build", href: "#services" },
     resumeCta: "Resume (PDF)",
     proof: [

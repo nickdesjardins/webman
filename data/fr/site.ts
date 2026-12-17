@@ -66,7 +66,7 @@ export const site: SiteContent = {
       "Je conçois des outils d'IA qui lisent vos documents, répondent à partir de vos propres fichiers et vous montrent la source.",
     promiseAccent: "vous montrent la source",
     support:
-      "Plus de 8 ans à faire tourner des systèmes web en production pour New Roots Herbal Inc. Quatre services d'IA livrés, au code public.",
+      "Je bâtis et prends en charge des systèmes de A à Z : plus de 8 ans à faire tourner des systèmes web en production pour New Roots Herbal Inc., le CMS NextBlock à code source ouvert et quatre services d'IA au code public. NextBlock CRM arrive bientôt.",
     primaryCta: { label: "Voir ce que je construis", href: "#services" },
     resumeCta: "CV (PDF)",
     proof: [
