@@ -185,7 +185,9 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: config.from,
       to: config.to,
-      replyTo: `${safeName} <${email}>`,
+      // Object form: nodemailer quotes the name instead of parsing it as an address list,
+      // so a name with "," or ";" or "<...>" cannot add or reshape Reply-To addresses.
+      replyTo: { name: safeName, address: email },
       subject: `[webman.dev] Contact from ${safeName}`,
       text: lines.join("\n"),
     });
